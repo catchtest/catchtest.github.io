@@ -38,7 +38,7 @@ const portalImages = (() => {
       const cache = await storage;
       let response = await cache?.match(url);
       if (!response) {
-        response = await fetch(url, { cache: 'force-cache' });
+        response = await fetch(url, { cache: 'force-cache', priority: name === 'dusk.webp' ? 'high' : 'auto' });
         if (!response.ok || !response.headers.get('Content-Type')?.startsWith('image/')) return url;
         cache?.put(url, response.clone()).catch(() => {});
       }
@@ -51,13 +51,14 @@ const portalImages = (() => {
   async function load(image) {
     image.src = await source(image.dataset.asset);
   }
+  const margin = matchMedia('(max-width: 680px)').matches ? '96px' : '180px';
   const observer = 'IntersectionObserver' in window && new IntersectionObserver(entries => {
     for (const entry of entries) {
       if (!entry.isIntersecting) continue;
       observer.unobserve(entry.target);
       load(entry.target);
     }
-  }, { rootMargin: '650px 0px' });
+  }, { rootMargin: navigator.connection?.saveData ? '0px' : margin + ' 0px' });
 
   function observe(image, name) {
     image.dataset.asset = name;

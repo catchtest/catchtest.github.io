@@ -4,11 +4,47 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0c1020">
-  <meta name="description" content="蕭雲的遊戲資料館，收錄蒼空解放、動物迷城、天地劫等遊戲的資料站、攻略與AI 翻譯遊戲。">
   <title>蕭雲的遊戲資料館</title>
+  <meta name="author" content="蕭雲">
+  <meta name="description" content="收錄蕭雲整理的《蒼空解放》、《天地劫》、《動物迷城》等遊戲圖鑑與攻略，另有《MARDEK RPG》的 AI 繁中翻譯版。">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://catchtest.github.io/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://catchtest.github.io/">
+  <meta property="og:site_name" content="蕭雲的遊戲資料館">
+  <meta property="og:title" content="蕭雲的遊戲資料館">
+  <meta property="og:description" content="收錄蕭雲整理的《蒼空解放》、《天地劫》、《動物迷城》等遊戲圖鑑與攻略，另有《MARDEK RPG》的 AI 繁中翻譯版。">
+  <meta property="og:locale" content="zh_TW">
+  <meta property="og:locale:alternate" content="zh_CN">
+  <meta property="og:locale:alternate" content="ja_JP">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:locale:alternate" content="ko_KR">
+  <meta property="og:locale:alternate" content="es_ES">
+  <meta property="og:locale:alternate" content="ru_RU">
+  <meta property="og:locale:alternate" content="fr_FR">
+  <meta property="og:locale:alternate" content="de_DE">
+  <meta property="og:locale:alternate" content="pt_BR">
+  <meta property="og:locale:alternate" content="it_IT">
+  <meta property="og:locale:alternate" content="vi_VN">
+  <meta property="og:locale:alternate" content="pl_PL">
+  <meta property="og:locale:alternate" content="cs_CZ">
+  <meta property="og:image" content="https://catchtest.github.io/assets/share.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="蕭雲的遊戲資料館。像素風的暮色山谷中，披著紅斗篷的旅人望向遠方的城堡。">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="蕭雲的遊戲資料館">
+  <meta name="twitter:description" content="收錄蕭雲整理的《蒼空解放》、《天地劫》、《動物迷城》等遊戲圖鑑與攻略，另有《MARDEK RPG》的 AI 繁中翻譯版。">
+  <meta name="twitter:image" content="https://catchtest.github.io/assets/share.png">
+  <meta name="twitter:image:alt" content="蕭雲的遊戲資料館。像素風的暮色山谷中，披著紅斗篷的旅人望向遠方的城堡。">
+
   <link rel="icon" href="assets/pad.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
   <script src="images.js" defer></script>
+  <script src="locales.js" defer></script>
   <script src="catalog.js" defer></script>
   <script src="portal.js" defer></script>
 </head>
@@ -41,12 +77,7 @@
       <a class="github" href="https://github.com/catchtest" target="_blank" rel="noopener" aria-label="GitHub"><svg aria-hidden="true"><use href="#github"/></svg><span>GitHub</span></a>
       <label class="language">
         <svg aria-hidden="true"><use href="#globe"/></svg>
-        <select id="language" aria-label="語言">
-          <option lang="zh-Hant" value="zh-Hant">繁體中文</option>
-          <option lang="zh-Hans" value="zh-Hans">简体中文</option>
-          <option lang="ja" value="ja">日本語</option>
-          <option lang="en" value="en">English</option>
-        </select>
+        <select id="language" aria-label="語言" autocomplete="off"></select>
         <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
       </label>
     </div>
@@ -66,7 +97,7 @@
           <h2><svg aria-hidden="true"><use href="#books"/></svg><span data-text="archive"></span><span class="count" id="count" aria-live="polite"></span></h2>
           <label class="search">
             <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="M16 16l5 5"/></svg>
-            <input id="query" type="search" autocomplete="off" spellcheck="false">
+            <input id="query" type="search" autocomplete="off" spellcheck="false" enterkeyhint="search" aria-controls="games translated-games">
           </label>
           <div class="switch">
             <button id="grid" aria-pressed="true"><svg aria-hidden="true" viewBox="0 0 20 20" fill="currentColor" stroke="none"><rect x="1" y="1" width="7.6" height="7.6" rx="1.4"/><rect x="11.4" y="1" width="7.6" height="7.6" rx="1.4"/><rect x="1" y="11.4" width="7.6" height="7.6" rx="1.4"/><rect x="11.4" y="11.4" width="7.6" height="7.6" rx="1.4"/></svg></button>
@@ -74,7 +105,7 @@
           </div>
         </div>
         <div id="games" class="cards"></div>
-        <div id="empty" hidden><p data-text="empty"></p><button data-text="clear"></button></div>
+        <div id="empty" hidden><p role="status" data-text="empty"></p><button data-text="clear"></button></div>
       </section>
       <section id="translations">
         <h2><svg aria-hidden="true"><use href="#star"/></svg><span data-text="translations"></span><span class="count" id="translation-count"></span></h2>
