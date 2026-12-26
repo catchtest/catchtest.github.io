@@ -4,8 +4,11 @@
   const language = $('#language');
   const search = $('#query');
   const storageKey = 'catchtest-language';
-  const catalogue = $('#games');
-  const translations = $('#translated-games');
+  const template = $('#card').content.firstElementChild;
+  const empty = $('#empty');
+  const views = [$('#grid'), $('#list')];
+  const heroTitle = $('.hero h1');
+  const brand = $('.brand');
 
   function readSetting(key) {
     try { return localStorage.getItem(key); } catch { return null; }
@@ -71,37 +74,55 @@
   }
 
   // Build the links and load each cover just once, including on file://.
-  function createCard(game, container) {
-    const node = $('#card').content.firstElementChild.cloneNode(true);
+  function createCard(game) {
+    const node = template.cloneNode(true);
     const art = node.querySelector('img');
     portalImages.observe(art, 'games/' + game.image);
     node.querySelector('.year').textContent = game.endYear ? game.year + '–' + game.endYear : game.year;
     const icon = game.platform === 'mobile' ? 'phone' : game.platform === 'Nintendo DS' ? 'ds' : 'monitor';
     node.querySelector('.details use').setAttribute('href', '#' + icon);
+    const developerRow = node.querySelector('.developer');
     const developer = game.resource ? externalLink() : document.createElement('span');
-    node.querySelector('.developer').append(developer);
+    developerRow.append(developer);
+    const langs = node.querySelector('.langs');
     if (game.guide) {
       const guide = externalLink();
       guide.className = 'guide';
       guide.href = game.guide;
       guide.dataset.text = 'guide';
-      node.querySelector('.langs').append(guide);
+      langs.append(guide);
     }
-    container.append(node);
-    return { node, game, developer };
+    return {
+      node, game, developerRow, developer, langs,
+      caption: langs.querySelector('span'),
+      link: node.querySelector('h3 a'),
+      platform: node.querySelector('.platform'),
+      genre: node.querySelector('.genre'),
+      summary: node.querySelector('p')
+    };
   }
 
-  function renderSection(entries, container) {
-    return [...entries].sort((a, b) => a.year - b.year).map(game => createCard(game, container));
+  function renderSection(id, entries) {
+    const section = $(id);
+    const container = section.querySelector('.cards');
+    const cards = [...entries].sort((a, b) => a.year - b.year).map(createCard);
+    container.append(...cards.map(card => card.node));
+    // Keep the search toolbar accessible even when only translations match.
+    const results = section.contains(search) ? container : section;
+    $('nav a[href="' + id + '"]').addEventListener('click', () => {
+      if (results.hidden) clearSearch();
+    });
+    return { cards, container, results, count: section.querySelector('.count') };
   }
 
-  const archives = renderSection(games, catalogue);
-  const localized = renderSection(translatedGames, translations);
-  const cards = [...archives, ...localized];
-
-  function setMeta(selector, value) {
-    document.head.querySelectorAll(selector).forEach(tag => tag.content = value);
-  }
+  const sections = [renderSection('#archive', games), renderSection('#translations', translatedGames)];
+  const labels = document.querySelectorAll('[data-text]');
+  const metadata = {
+    pageTitle: document.head.querySelectorAll('[property="og:site_name"], [property="og:title"], [name="twitter:title"]'),
+    description: document.head.querySelectorAll('[name="description"], [property="og:description"], [name="twitter:description"]'),
+    shareAlt: document.head.querySelectorAll('[property="og:image:alt"], [name="twitter:image:alt"]')
+  };
+  const localeTags = document.head.querySelectorAll('meta[property^="og:locale"]');
 
   function destination(paths, code) {
     if (!paths) return 'zh-Hant';
@@ -112,111 +133,106 @@
   }
 
   const shortNames = { 'zh-Hant': '繁中', 'zh-Hans': '简中', ja: '日本語', ko: '한국어' };
-  function showLanguages(node, game, target, t) {
+  function showLanguages({ game, langs, caption }, target, t) {
     const codes = Object.keys(game.paths || {});
-    let caption = t.single;
+    let text = t.single;
     if (codes.length) {
       const visible = codes.slice(0, 4);
       if (!visible.includes(target)) visible[3] = target;
-      caption = visible.map(code => shortNames[code] || code.toUpperCase()).join(' · ');
-      if (codes.length > visible.length) caption += ' +' + (codes.length - visible.length);
+      text = visible.map(code => shortNames[code] || code.toUpperCase()).join(' · ');
+      if (codes.length > visible.length) text += ' +' + (codes.length - visible.length);
     }
-    const langs = node.querySelector('.langs');
-    langs.querySelector('span').textContent = game.translationDate ? caption + ' · ' + game.translationDate : caption;
+    caption.textContent = game.translationDate ? text + ' · ' + game.translationDate : text;
     const names = codes.map(code => locales[code].label);
     langs.title = game.translationDate ? t.translation : [t.languages, ...names].join(' · ');
+  }
+
+  function translateCard(card, code, t) {
+    const { game, link, developer } = card;
+    const target = destination(game.paths, code);
+    link.href = game.url + (game.paths?.[target] || '');
+    link.hreflang = target;
+    link.lang = game.names[code] ? code : 'en';
+    link.textContent = game.names[link.lang];
+    card.platform.textContent = game.platform === 'mobile' ? t.mobile : game.platform;
+    card.genre.textContent = t[game.genre];
+    card.summary.textContent = t.summaries[game.id];
+    developer.textContent = game.developers[code] || game.developers.en;
+    card.developerRow.title = t.developer;
+    const resource = game.resource;
+    if (resource) {
+      developer.href = code.startsWith('zh') && resource.zh ? resource.zh : resource.url;
+      developer.title = link.textContent + ' · ' + t[resource.type];
+      developer.setAttribute('aria-label', developer.textContent + ' · ' + developer.title);
+    }
+    showLanguages(card, target, t);
   }
 
   function translate(code) {
     const t = locales[code];
     document.documentElement.lang = code;
     document.title = t.pageTitle;
-    setMeta('[property="og:site_name"], [property="og:title"], [name="twitter:title"]', document.title);
-    setMeta('[name="description"], [property="og:description"], [name="twitter:description"]', t.description);
-    setMeta('[property="og:image:alt"], [name="twitter:image:alt"]', t.shareAlt);
-    document.head.querySelectorAll('meta[property^="og:locale"]').forEach(tag => {
+    for (const [key, tags] of Object.entries(metadata)) {
+      for (const tag of tags) tag.content = t[key];
+    }
+    localeTags.forEach(tag => {
       tag.setAttribute('property', tag.content === t.og ? 'og:locale' : 'og:locale:alternate');
     });
 
-    $('.hero h1').setAttribute('aria-label', document.title);
-    $('.brand').setAttribute('aria-label', t.top);
+    heroTitle.setAttribute('aria-label', document.title);
+    brand.setAttribute('aria-label', t.top);
     language.value = code;
     language.title = t.language;
     language.setAttribute('aria-label', t.language);
-    document.querySelectorAll('[data-text]').forEach(el => el.textContent = t[el.dataset.text]);
+    labels.forEach(el => el.textContent = t[el.dataset.text]);
     search.placeholder = t.search;
     search.setAttribute('aria-label', t.search);
-    for (const view of ['grid', 'list']) {
-      const button = $('#' + view);
-      button.title = t[view];
-      button.setAttribute('aria-label', t[view]);
+    for (const button of views) {
+      button.title = t[button.id];
+      button.setAttribute('aria-label', button.title);
     }
-    for (const { node, game, developer } of cards) {
-      const link = node.querySelector('h3 a');
-      const target = destination(game.paths, code);
-      link.href = game.url + (game.paths?.[target] || '');
-      link.hreflang = target;
-      link.lang = game.names[code] ? code : 'en';
-      link.textContent = game.names[code] || game.names.en;
-      node.querySelector('.platform').textContent = game.platform === 'mobile' ? t.mobile : game.platform;
-      node.querySelector('.genre').textContent = t[game.genre];
-      node.querySelector('p').textContent = t.summaries[game.id];
-      developer.textContent = game.developers[code] || game.developers.en;
-      node.querySelector('.developer').title = t.developer;
-      if (game.resource) {
-        const resource = game.resource;
-        developer.href = code.startsWith('zh') && resource.zh ? resource.zh : resource.url;
-        developer.title = link.textContent + ' · ' + t[resource.type];
-        developer.setAttribute('aria-label', developer.textContent + ' · ' + developer.title);
-      }
-      showLanguages(node, game, target, t);
+    for (const { cards } of sections) {
+      for (const card of cards) translateCard(card, code, t);
     }
-  }
-
-  function filterCards(group, text) {
-    let count = 0;
-    for (const card of group) {
-      if (text) card.terms ??= searchTerms(card.game);
-      card.node.hidden = !!text && !card.terms.includes(text);
-      if (!card.node.hidden) count++;
-    }
-    return count;
   }
 
   function filter() {
     const text = normalize(search.value);
-    const hits = filterCards(archives, text);
-    const translatedHits = filterCards(localized, text);
-    $('#count').textContent = hits;
-    $('#translation-count').textContent = translatedHits;
-    $('#empty').hidden = hits + translatedHits !== 0;
-    catalogue.hidden = hits === 0;
-    $('#translations').hidden = translatedHits === 0;
+    let total = 0;
+    for (const { cards, results, count } of sections) {
+      let hits = 0;
+      for (const card of cards) {
+        if (text) card.terms ??= searchTerms(card.game);
+        const hidden = !!text && !card.terms.includes(text);
+        if (card.node.hidden !== hidden) card.node.hidden = hidden;
+        if (!hidden) hits++;
+      }
+      if (count.textContent !== String(hits)) count.textContent = hits;
+      results.hidden = hits === 0;
+      total += hits;
+    }
+    empty.hidden = total !== 0;
   }
 
-  function setList(enabled) {
-    catalogue.classList.toggle('rows', enabled);
-    translations.classList.toggle('rows', enabled);
-    $('#list').setAttribute('aria-pressed', String(enabled));
-    $('#grid').setAttribute('aria-pressed', String(!enabled));
+  function clearSearch() {
+    search.value = '';
+    filter();
   }
 
-  for (const view of ['grid', 'list']) {
-    $('#' + view).addEventListener('click', () => {
-      setList(view === 'list');
-      saveSetting('catchtest-view', view);
+  function setView(view) {
+    for (const { container } of sections) container.classList.toggle('rows', view === 'list');
+    for (const button of views) button.setAttribute('aria-pressed', String(button.id === view));
+  }
+
+  for (const button of views) {
+    button.addEventListener('click', () => {
+      setView(button.id);
+      saveSetting('catchtest-view', button.id);
     });
   }
   search.addEventListener('input', filter);
-  $('nav a[href="#translations"]').addEventListener('click', () => {
-    if ($('#translations').hidden) {
-      search.value = '';
-      filter();
-    }
-  });
   $('#empty button').addEventListener('click', () => {
-    search.value = '';
-    filter();
+    clearSearch();
     search.focus();
   });
   const saved = readSetting(storageKey);
@@ -231,7 +247,7 @@
   });
 
   translate(manual ? saved : browserLanguage());
-  setList(readSetting('catchtest-view') === 'list');
+  setView(readSetting('catchtest-view') === 'list' ? 'list' : 'grid');
   filter();
   document.body.classList.add('ready');
 })();

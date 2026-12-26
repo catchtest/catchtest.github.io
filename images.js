@@ -34,13 +34,15 @@ const portalImages = (() => {
   async function source(name) {
     if (!web || !versions[name]) return 'assets/' + name;
     const url = versioned(name);
+    const cache = await storage;
+    // Without Cache Storage, let the browser load and decode the image directly.
+    if (!cache) return url;
     try {
-      const cache = await storage;
-      let response = await cache?.match(url);
+      let response = await cache.match(url);
       if (!response) {
         response = await fetch(url, { cache: 'force-cache', priority: name === 'dusk.webp' ? 'high' : 'auto' });
         if (!response.ok || !response.headers.get('Content-Type')?.startsWith('image/')) return url;
-        cache?.put(url, response.clone()).catch(() => {});
+        cache.put(url, response.clone()).catch(() => {});
       }
       return URL.createObjectURL(await response.blob());
     } catch {

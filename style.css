@@ -26,7 +26,7 @@
 :root:lang(ja) { --ui: Space, "Noto Sans JP", "Yu Gothic UI", Meiryo, sans-serif; }
 :root:lang(zh-Hans) { --ui: Space, "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif; }
 :root:lang(ko) { --ui: Space, "Noto Sans KR", "Malgun Gothic", sans-serif; word-break: keep-all; }
-:root:lang(ru) { --ui: "Segoe UI", system-ui, sans-serif; }
+:root:lang(ru) { --ui: Space, "Segoe UI", system-ui, sans-serif; }
 * { box-sizing: border-box; }
 body, h1, h2, h3, p { margin: 0; }
 [hidden], .symbols { display: none !important; }
@@ -144,16 +144,32 @@ h2 svg { width: 29px; height: 29px; shape-rendering: crispEdges; }
 .info { flex: 1; min-width: 0; overflow-wrap: anywhere; display: flex; flex-direction: column; padding: 19px 21px; }
 h3 { justify-content: space-between; gap: 10px; font-size: 22px; line-height: 1.4; letter-spacing: .01em; }
 h3 svg { width: 19px; height: 19px; stroke-width: 2; color: var(--accent); transition: color .2s ease; }
-.details { color: #bbb0fa; gap: 9px; line-height: 1.4; margin-top: 9px; flex-wrap: wrap; }
-.details svg { width: 16px; height: 16px; margin-right: -3px; }
-.details b { color: #716e90; }
+.details {
+  --separator: 24px;
+  color: #bbb0fa;
+  gap: 5px var(--separator);
+  line-height: 1.4;
+  margin-top: 9px;
+  flex-wrap: wrap;
+  overflow: hidden;
+}
+.details svg { width: 16px; height: 16px; margin-right: 6px; }
+.details > span { display: flex; align-items: center; }
+/* Keep separators in the gap so they disappear at the start of a new line. */
+.details > span + span::before {
+  content: "";
+  flex: 0 0 var(--separator);
+  height: 4px;
+  margin-inline-start: calc(-1 * var(--separator));
+  background: radial-gradient(circle, #716e90 1.5px, transparent 2px);
+}
 .info p { line-height: 1.72; color: var(--soft); margin: 13px 0 18px; text-wrap: pretty; }
 .developer, .langs { display: flex; align-items: center; line-height: 1.4; color: #a9afc9; gap: 7px; }
 .developer { margin-top: auto; color: #cbd0e5; }
 .langs { margin-top: 6px; flex-wrap: wrap; }
 .langs span { max-width: calc(100% - 22px); }
 .developer svg, .langs svg { width: 15px; height: 15px; color: #a9afc9; }
-.cards.rows { grid-template-columns: 1fr; gap: 15px; }
+.cards.rows { grid-template-columns: 1fr; grid-auto-rows: auto; gap: 15px; }
 .rows .card { flex-direction: row; align-items: center; }
 .rows .art { width: 29%; }
 .rows .info { padding: 16px 26px; }
@@ -224,7 +240,7 @@ nav a, .github, .developer a, .guide, footer a, .switch button { transition: col
   .search { width: 210px; }
   .toolbar { gap: 10px; }
   h2 { font-size: 22px; }
-  .details { gap: 7px; }
+  .details { --separator: 20px; }
   .rows .art { margin: 12px 0 12px 12px; border-radius: 10px; }
 }
 @media (max-width: 680px) {
@@ -258,17 +274,16 @@ nav a, .github, .developer a, .guide, footer a, .switch button { transition: col
   #archive { margin-top: 15px; }
   .toolbar { flex-wrap: wrap; margin-bottom: 16px; gap: 14px; }
   .toolbar h2 { flex: 1; min-width: 0; }
-  h2 { overflow-wrap: anywhere; text-wrap: balance; }
-  h2 { gap: 9px; }
+  h2 { overflow-wrap: anywhere; text-wrap: balance; gap: 9px; }
   h2 svg { width: 25px; height: 25px; }
   .switch { margin-left: auto; }
   .search { order: 1; width: 100%; }
-  .cards { grid-template-columns: 1fr; }
+  .cards { grid-template-columns: 1fr; grid-auto-rows: auto; }
   .card { border-radius: 13px; }
   .info { padding: 17px 18px; }
   .rows .info { padding: 14px; }
   .rows h3 { font-size: 16px; gap: 4px; }
-  .rows .details { gap: 5px; margin: 5px 0; }
+  .rows .details { --separator: 16px; margin: 5px 0; }
   .rows .details svg, .rows p, .rows h3 svg { display: none; }
   .rows .developer, .rows .langs { gap: 5px; }
   .rows .art { width: 32%; }
