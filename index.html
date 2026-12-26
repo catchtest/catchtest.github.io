@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0c1020">
+  <meta name="description" content="蕭雲的遊戲資料館，收錄蒼空解放、動物迷城、天地劫等遊戲的資料站、攻略與AI 翻譯遊戲。">
+  <title>蕭雲的遊戲資料館</title>
+  <link rel="icon" href="assets/pad.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="images.js" defer></script>
+  <script src="catalog.js" defer></script>
+  <script src="portal.js" defer></script>
+</head>
+<body id="top">
+  <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
+    <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M2.5 12h19"/></symbol>
+    <symbol id="books" viewBox="0 0 24 24" fill="currentColor" stroke="none">
+      <path fill="#9680ee" d="M1 4h6v17H1z"/><path fill="#b99aff" d="M2 3h5v17H2z"/>
+      <path fill="#80b9ff" d="M8 1h5v20H8z"/><path fill="#d1ddff" d="M9 1h2v19H9z"/>
+      <path fill="#9582fa" d="M14 5h5v4h1v4h1v4h1v3h-3v1h-2v-4h-1v-4h-1V9h-1z"/>
+      <path fill="#ffdf94" d="M2 6h5v2H2zm0 10h5v2H2zm6-12h5v2H8zm0 13h5v2H8zm7-9h4v2h-4zm2 8h4v2h-4z"/>
+    </symbol>
+    <symbol id="star" viewBox="0 0 16 16" fill="currentColor" stroke="none"><path d="M7 0h2v4h2v2h2v1h3v2h-3v1h-2v2H9v4H7v-4H5v-2H3V9H0V7h3V6h2V4h2Z"/></symbol>
+    <symbol id="monitor" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8m-4-4v4"/></symbol>
+    <symbol id="studio" viewBox="0 0 24 24"><path d="M2 21h20M4 21V3h11v18m0-13h5v13M8 7h3m-3 4h3m-3 4h3m-2 6v-3"/></symbol>
+    <symbol id="phone" viewBox="0 0 24 24"><rect x="5.5" y="2" width="13" height="20" rx="2"/><path d="M11 18.5h2"/></symbol>
+    <symbol id="ds" viewBox="0 0 24 24"><rect x="3" y="2" width="18" height="20" rx="2"/><path d="M3 12h18M9 6h6v2H9zM9 16h6v2H9z"/></symbol>
+    <symbol id="github" viewBox="0 0 24 24" fill="currentColor" stroke="none">
+      <path d="M12 .7a11.6 11.6 0 0 0-3.67 22.6c.58.11.79-.25.79-.56v-2.16c-3.23.7-3.91-1.37-3.91-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.71.08-.71 1.17.08 1.78 1.19 1.78 1.19 1.04 1.78 2.72 1.26 3.38.96.11-.75.41-1.26.74-1.55-2.58-.29-5.29-1.29-5.29-5.74 0-1.27.45-2.3 1.19-3.12-.12-.29-.52-1.47.11-3.07 0 0 .98-.31 3.19 1.19a11.1 11.1 0 0 1 5.81 0c2.21-1.5 3.18-1.19 3.18-1.19.64 1.6.24 2.78.12 3.07a4.5 4.5 0 0 1 1.19 3.12c0 4.46-2.72 5.44-5.3 5.73.42.36.79 1.07.79 2.16v3.19c0 .31.2.68.8.56A11.6 11.6 0 0 0 12 .7Z"/>
+    </symbol>
+  </svg>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="#top" aria-label="回到頂端"><img src="assets/pad.svg" alt="" width="42" height="32"></a>
+      <nav>
+        <a href="#archive" data-text="archive"></a>
+        <a href="#translations" data-text="translations"></a>
+      </nav>
+      <a class="github" href="https://github.com/catchtest" target="_blank" rel="noopener" aria-label="GitHub"><svg aria-hidden="true"><use href="#github"/></svg><span>GitHub</span></a>
+      <label class="language">
+        <svg aria-hidden="true"><use href="#globe"/></svg>
+        <select id="language" aria-label="語言">
+          <option lang="zh-Hant" value="zh-Hant">繁體中文</option>
+          <option lang="zh-Hans" value="zh-Hans">简体中文</option>
+          <option lang="ja" value="ja">日本語</option>
+          <option lang="en" value="en">English</option>
+        </select>
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+      </label>
+    </div>
+  </header>
+  <main>
+    <div class="hero">
+      <div class="wrap">
+        <h1>
+          <span class="owner" data-text="owner"></span>
+          <span data-text="title"></span>
+        </h1>
+      </div>
+    </div>
+    <div class="wrap">
+      <section id="archive">
+        <div class="toolbar">
+          <h2><svg aria-hidden="true"><use href="#books"/></svg><span data-text="archive"></span><span class="count" id="count" aria-live="polite"></span></h2>
+          <label class="search">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="M16 16l5 5"/></svg>
+            <input id="query" type="search" autocomplete="off" spellcheck="false">
+          </label>
+          <div class="switch">
+            <button id="grid" aria-pressed="true"><svg aria-hidden="true" viewBox="0 0 20 20" fill="currentColor" stroke="none"><rect x="1" y="1" width="7.6" height="7.6" rx="1.4"/><rect x="11.4" y="1" width="7.6" height="7.6" rx="1.4"/><rect x="1" y="11.4" width="7.6" height="7.6" rx="1.4"/><rect x="11.4" y="11.4" width="7.6" height="7.6" rx="1.4"/></svg></button>
+            <button id="list" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M2 4h1m4 0h11M2 10h1m4 0h11M2 16h1m4 0h11"/></svg></button>
+          </div>
+        </div>
+        <div id="games" class="cards"></div>
+        <div id="empty" hidden><p data-text="empty"></p><button data-text="clear"></button></div>
+      </section>
+      <section id="translations">
+        <h2><svg aria-hidden="true"><use href="#star"/></svg><span data-text="translations"></span><span class="count" id="translation-count"></span></h2>
+        <div id="translated-games" class="cards"></div>
+      </section>
+      <noscript>
+        <h1><span class="owner">蕭雲的</span>遊戲資料館</h1>
+        <p><a href="https://catchtest.github.io/AressGameArchive/">亞里斯王物語</a> ·
+          <a href="https://catchtest.github.io/ApparedenGameArchive/">天晴傳</a> ·
+          <a href="https://catchtest.github.io/TdjArchive/">天地劫</a> ·
+          <a href="https://catchtest.github.io/FightingBlastArchive/">疾風少年隊</a> ·
+          <a href="https://catchtest.github.io/ThunderForceArchive/">致命武力</a> ·
+          <a href="https://catchtest.github.io/ValkyrieProfileCotPArchive/">女神戰記</a> ·
+          <a href="https://catchtest.github.io/Sokulibe-Data/">蒼空解放</a> ·
+          <a href="https://back-to-the-dawn-data.vercel.app/zh-TW/">動物迷城</a> ·
+          <a href="https://catchtest.github.io/UnderkeepGameArchive/">Underkeep</a></p>
+        <h2>AI翻譯遊戲</h2>
+        <p><a href="https://catchtest.github.io/MARDEK-RPG-zh-TW/">MARDEK RPG</a></p>
+      </noscript>
+    </div>
+  </main>
+  <footer>
+    <img class="nightfall" alt="" decoding="async">
+    <div class="wrap">
+      <span data-text="rights"></span>
+      <a href="#top"><span data-text="top"></span> ↑</a>
+    </div>
+  </footer>
+  <template id="card">
+    <article class="card">
+      <div class="art"><img alt="" decoding="async"></div>
+      <div class="info">
+        <h3><a target="_blank" rel="noopener"></a><svg aria-hidden="true"><use href="#arrow"/></svg></h3>
+        <div class="details"><svg aria-hidden="true"><use/></svg><span class="platform"></span><b>·</b><span class="genre"></span><b>·</b><span class="year"></span></div>
+        <p></p>
+        <div class="developer"><svg aria-hidden="true"><use href="#studio"/></svg></div>
+        <div class="langs"><svg aria-hidden="true"><use href="#globe"/></svg><span></span></div>
+      </div>
+    </article>
+  </template>
+</body>
+</html>
