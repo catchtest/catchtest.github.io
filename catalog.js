@@ -3,14 +3,14 @@ const basePaths = { 'zh-Hant': 'zh-TW/', 'zh-Hans': 'zh-CN/', ja: 'ja/', en: 'en
 const dynasty = { 'zh-Hant': '漢堂國際資訊', 'zh-Hans': '汉堂国际资讯', ja: '漢堂国際資訊', en: 'Dynasty International Information' };
 const games = [
   {
-    id: 'azure', image: 'azure.jpg', year: 2016, platform: 'mobile', genre: 'arpg',
+    id: 'azure', image: 'azure.webp', year: 2016, platform: 'mobile', genre: 'arpg',
     url: pages + 'Sokulibe-Data/', keywords: 'Sokulibe ソクリベ iOS Android',
     resource: { type: 'official', url: 'https://sega-playheart.co.jp/service/smartphone/#:~:text=蒼空のリベラシオン' },
     names: { 'zh-Hant': '蒼空解放', 'zh-Hans': '苍空解放', ja: '蒼空のリベラシオン', en: 'Liberasion of Azure' },
     developers: { 'zh-Hant': 'SEGA Games／PlayHeart', 'zh-Hans': 'SEGA Games／PlayHeart', ja: 'セガゲームス／プレイハート', en: 'SEGA Games / PlayHeart' }
   },
   {
-    id: 'dawn', image: 'dawn.jpg', year: 2025, platform: 'PC', genre: 'escape',
+    id: 'dawn', image: 'dawn.webp', year: 2025, platform: 'PC', genre: 'escape',
     url: 'https://back-to-the-dawn-data.vercel.app/',
     paths: { ...basePaths, de: 'de/', es: 'es/', ko: 'ko/', ru: 'ru/', vi: 'vi/' },
     resource: {
@@ -21,14 +21,14 @@ const games = [
     developers: { en: 'Metal Head Games' }
   },
   {
-    id: 'tdj', image: 'tdj.jpg', year: 1999, platform: 'PC', genre: 'srpg',
+    id: 'tdj', image: 'tdj.webp', year: 1999, platform: 'PC', genre: 'srpg',
     url: pages + 'TdjArchive/', keywords: 'TDJ',
     resource: { type: 'wikipedia', url: 'https://zh.wikipedia.org/zh-tw/天地劫系列#:~:text=天地劫：神魔至尊傳' },
     names: { 'zh-Hant': '天地劫：神魔至尊傳', 'zh-Hans': '天地劫：神魔至尊传', ja: '天地劫：神魔至尊伝', en: 'Tiandi Jie: Shenmo Zhizun Zhuan' },
     developers: dynasty
   },
   {
-    id: 'underkeep', image: 'underkeep.jpg', year: 2026, platform: 'PC', genre: 'dungeon',
+    id: 'underkeep', image: 'underkeep.webp', year: 2026, platform: 'PC', genre: 'dungeon',
     url: pages + 'UnderkeepGameArchive/',
     paths: { ...basePaths, cs: 'cs/', de: 'de/', es: 'es/', fr: 'fr/', pl: 'pl/', ru: 'ru/' },
     resource: { type: 'official', url: 'https://www.rakeingrass.com/game_underkeep.php' },
@@ -44,7 +44,7 @@ const games = [
     developers: { ja: 'トライエース', en: 'tri-Ace' }
   },
   {
-    id: 'aress', image: 'aress.jpg', year: 1994, platform: 'PC-98 / DOS', genre: 'srpg',
+    id: 'aress', image: 'aress.webp', year: 1994, platform: 'PC-98 / DOS', genre: 'srpg',
     url: pages + 'AressGameArchive/', paths: { 'zh-Hant': '', ja: 'ja/' },
     names: { 'zh-Hant': '亞里斯王物語', 'zh-Hans': '亚里斯王物语', ja: 'アレス王の物語', en: 'The Story of King Aress' },
     developers: { ja: 'ガスト', en: 'Gust' }
@@ -57,7 +57,7 @@ const games = [
     developers: { en: 'TGL' }
   },
   {
-    id: 'blast', image: 'blast-intro.png', year: 2000, platform: 'PC', genre: 'school',
+    id: 'blast', image: 'blast-intro.webp', year: 2000, platform: 'PC', genre: 'school',
     url: pages + 'FightingBlastArchive/',
     resource: { type: 'bangumi', url: 'https://bgm.tv/subject/332806' },
     names: { 'zh-Hant': '疾風少年隊', 'zh-Hans': '疾风少年队', ja: '疾風少年隊', en: 'The Fighting Blast' },
@@ -71,7 +71,7 @@ const games = [
     developers: dynasty
   },
   {
-    id: 'tf2', image: 'tf2.jpg', year: 2002, platform: 'PC', genre: 'srpg',
+    id: 'tf2', image: 'tf2.webp', year: 2002, platform: 'PC', genre: 'srpg',
     url: pages + 'ThunderForceArchive/tf2/', keywords: 'TF2',
     resource: { type: 'bangumi', url: 'https://bgm.tv/subject/86822' },
     names: { 'zh-Hant': '致命武力2：重生', 'zh-Hans': '致命武力2：重生', ja: '致命武力2：重生', en: 'Thunder Force 2: Rebirth' },
@@ -81,7 +81,7 @@ const games = [
 
 const translatedGames = [
   {
-    id: 'mardek', image: 'mardek.jpg', platform: 'Flash', genre: 'classic', year: 2007, endYear: 2010,
+    id: 'mardek', image: 'mardek.webp', platform: 'Flash', genre: 'classic', year: 2007, endYear: 2010,
     url: pages + 'MARDEK-RPG-zh-TW/', guide: pages + 'MARDEK-RPG-zh-TW/guide.html',
     resource: { type: 'official', url: 'https://alorafane.com/games#:~:text=This%20was%20quite%20a%20hit' },
     names: { en: 'MARDEK RPG' },

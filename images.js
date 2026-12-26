@@ -5,17 +5,17 @@ const portalImages = (() => {
   const versions = {
     'dusk.webp': 'a32d56318b07',
     'nightfall.webp': '2a981c61da62',
-    'games/appareden-box.webp': '6f973a9c9256',
-    'games/aress.jpg': '6dc537082b9a',
-    'games/azure.jpg': '32c6d98c9e8b',
-    'games/blast-intro.png': '991e443f9de6',
-    'games/dawn.jpg': 'e72326798cf2',
-    'games/mardek.jpg': 'fa1df48ba0ae',
-    'games/tdj.jpg': '6f7616cfce8a',
-    'games/tf1.webp': '5ce1d73f07bf',
-    'games/tf2.jpg': '6eb175a36b40',
-    'games/underkeep.jpg': 'b4f8ab080d61',
-    'games/valkyrie.webp': '21218fc0c7b2'
+    'games/appareden-box.webp': '81260f62ed5f',
+    'games/aress.webp': 'b8f839cc8432',
+    'games/azure.webp': 'f79719558b8f',
+    'games/blast-intro.webp': '7064015d2f7f',
+    'games/dawn.webp': 'ecd9b22edbc6',
+    'games/mardek.webp': '0aca2f9cb059',
+    'games/tdj.webp': '024be7efdd74',
+    'games/tf1.webp': 'de815d6a5a64',
+    'games/tf2.webp': '88a5090f7478',
+    'games/underkeep.webp': '8725fdd1f602',
+    'games/valkyrie.webp': 'bf2ffaa7fd8b'
   };
   const web = location.protocol === 'https:' || location.protocol === 'http:';
   const root = new URL('assets/', document.baseURI);

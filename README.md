@@ -6,7 +6,7 @@
 - [locales.js](locales.js) 收錄每種語言的介面、分享文案與遊戲簡介。`summaries` 使用遊戲在 `catalog.js` 裡的 `id`。
 - [portal.js](portal.js) 處理搜尋、檢視模式、語言與連結。切換語言會保留卡片、圖片、搜尋字串與檢視模式。
 - [images.js](images.js) 管理首頁背景、封面與頁尾插圖。封面與頁尾接近畫面時才載入。
-- [style.css](style.css) 以 CSS 控制封面取景，原圖存於 [assets/games](assets/games)。
+- 卡片和列表共用 [assets/games](assets/games) 的 WebP 封面。新增時請先裁成 16:9，再將寬度縮至最多 800 像素，較小的圖片保留原尺寸。
 - [index.html](index.html) 另附停用 JavaScript 時的精簡連結。新增站點時可一併更新。
 
 ## 語言與分享
