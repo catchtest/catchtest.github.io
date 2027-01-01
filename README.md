@@ -14,11 +14,11 @@
 | [疾風少年隊](https://catchtest.github.io/FightingBlastArchive/) | 2000 | 校園 RPG | PC | 漢堂國際資訊 |
 | [致命武力](https://catchtest.github.io/ThunderForceArchive/tf1/) | 2001 | 策略戰棋 | PC | 漢堂國際資訊 |
 | [致命武力2：重生](https://catchtest.github.io/ThunderForceArchive/tf2/) | 2002 | 策略戰棋 | PC | 漢堂國際資訊 |
-| [Mardek RPG](https://catchtest.github.io/MardekArchive/?lang=zh-Hant) | 2007–2010 | 回合制 RPG | Flash | Pseudolonewolf |
+| [Mardek RPG](https://catchtest.github.io/MardekArchive/) | 2007–2010 | 回合制 RPG | Flash | Pseudolonewolf |
 | [女神戰記：負罪者](https://catchtest.github.io/ValkyrieProfileCotPArchive/) | 2008 | 策略戰棋 | Nintendo DS | tri-Ace |
 | [蒼空解放](https://catchtest.github.io/Sokulibe-Data/) | 2016 | 動作 RPG | 手機 | SEGA Games／PlayHeart |
-| [動物迷城](https://back-to-the-dawn-data.vercel.app/zh-TW/) | 2025 | 監獄生存 RPG | PC | Metal Head Games |
-| [Underkeep](https://catchtest.github.io/UnderkeepGameArchive/zh-TW/) | 2026 | 地城探索 | PC | Rake in Grass |
+| [動物迷城](https://back-to-the-dawn-data.vercel.app/) | 2025 | 監獄生存 RPG | PC | Metal Head Games |
+| [Underkeep](https://catchtest.github.io/UnderkeepGameArchive/) | 2026 | 地城探索 | PC | Rake in Grass |
 
 ## AI遊戲翻譯
 

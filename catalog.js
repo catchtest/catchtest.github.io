@@ -1,5 +1,5 @@
 const pages = 'https://catchtest.github.io/';
-const basePaths = { 'zh-Hant': 'zh-TW/', 'zh-Hans': 'zh-CN/', ja: 'ja/', en: 'en/' };
+const baseLanguages = ['zh-Hant', 'zh-Hans', 'ja', 'en'];
 const dynasty = { 'zh-Hant': '漢堂國際資訊', 'zh-Hans': '汉堂国际资讯', ja: '漢堂国際資訊', en: 'Dynasty International Information' };
 const mardek = {
   image: 'mardek.webp', platform: 'Flash', genre: 'classic', year: 2007, endYear: 2010,
@@ -18,7 +18,7 @@ const games = [
   {
     id: 'dawn', image: 'dawn.webp', year: 2025, platform: 'PC', genre: 'escape',
     url: 'https://back-to-the-dawn-data.vercel.app/',
-    paths: { ...basePaths, de: 'de/', es: 'es/', ko: 'ko/', ru: 'ru/', vi: 'vi/' },
+    languages: [...baseLanguages, 'de', 'es', 'ko', 'ru', 'vi'],
     resource: {
       type: 'official', url: 'https://www.spiralupgames.com/projects/back-to-the-dawn',
       zh: 'https://www.spiralupgames.com/zh/projects/back-to-the-dawn'
@@ -36,7 +36,7 @@ const games = [
   {
     id: 'underkeep', image: 'underkeep.webp', year: 2026, platform: 'PC', genre: 'dungeon',
     url: pages + 'UnderkeepGameArchive/',
-    paths: { ...basePaths, cs: 'cs/', de: 'de/', es: 'es/', fr: 'fr/', pl: 'pl/', ru: 'ru/' },
+    languages: [...baseLanguages, 'cs', 'de', 'es', 'fr', 'pl', 'ru'],
     resource: { type: 'official', url: 'https://www.rakeingrass.com/game_underkeep.php' },
     names: { en: 'Underkeep' },
     developers: { en: 'Rake in Grass' }
@@ -45,19 +45,19 @@ const games = [
     id: 'valkyrie', image: 'valkyrie.webp', year: 2008, platform: 'Nintendo DS', genre: 'srpg',
     url: pages + 'ValkyrieProfileCotPArchive/', keywords: 'NDS CotP',
     resource: { type: 'official', url: 'https://www.jp.square-enix.com/game/detail/vp_toga/' },
-    paths: { 'zh-Hans': '?lang=zh-Hans', ja: '?lang=ja', en: '?lang=en', ko: '?lang=ko', es: '?lang=es', fr: '?lang=fr' },
+    languages: ['zh-Hans', 'ja', 'en', 'ko', 'es', 'fr'],
     names: { 'zh-Hant': '女神戰記：負罪者', 'zh-Hans': '女神战记：负罪者', ja: 'ヴァルキリープロファイル 咎を背負う者', ko: '발키리 프로파일 죄를 짊어진 자', en: 'Valkyrie Profile: Covenant of the Plume' },
     developers: { ja: 'トライエース', en: 'tri-Ace' }
   },
   {
     id: 'aress', image: 'aress.webp', year: 1994, platform: 'PC-98 / DOS', genre: 'srpg',
-    url: pages + 'AressGameArchive/', paths: { 'zh-Hant': '', ja: 'ja/' },
+    url: pages + 'AressGameArchive/', languages: ['zh-Hant', 'ja'],
     names: { 'zh-Hant': '亞里斯王物語', 'zh-Hans': '亚里斯王物语', ja: 'アレス王の物語', en: 'The Story of King Aress' },
     developers: { ja: 'ガスト', en: 'Gust' }
   },
   {
     id: 'appareden', image: 'appareden-box.webp', year: 1995, platform: 'PC-98 / DOS', genre: 'classic',
-    url: pages + 'ApparedenGameArchive/', paths: { 'zh-Hant': '', ja: 'ja/', en: 'en/' },
+    url: pages + 'ApparedenGameArchive/', languages: ['zh-Hant', 'ja', 'en'],
     resource: { type: 'support', url: 'https://www.entergram.co.jp/support/faq_or.html' },
     names: { 'zh-Hant': '天晴傳－伏龍之章', 'zh-Hans': '天晴传－伏龙之章', ja: 'あっぱれ伝 ～伏龍の章～', en: 'Appareden: The Sacrosanct Dragon' },
     developers: { en: 'TGL' }
@@ -85,7 +85,7 @@ const games = [
   },
   {
     ...mardek, id: 'mardek-archive', url: pages + 'MardekArchive/',
-    paths: { 'zh-Hant': '?lang=zh-Hant', en: '?lang=en' },
+    languages: ['zh-Hant', 'en'],
     keywords: '馬德克 RPG 马德克 RPG'
   }
 ];

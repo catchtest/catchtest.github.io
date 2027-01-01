@@ -92,10 +92,13 @@
       guide.dataset.text = 'guide';
       langs.append(guide);
     }
+    const link = node.querySelector('h3 a');
+    link.href = game.url;
+    if (!game.languages) link.hreflang = 'zh-Hant';
     return {
       node, game, developerRow, developer, langs,
       caption: langs.querySelector('span'),
-      link: node.querySelector('h3 a'),
+      link,
       platform: node.querySelector('.platform'),
       genre: node.querySelector('.genre'),
       summary: node.querySelector('p')
@@ -124,21 +127,13 @@
   };
   const localeTags = document.head.querySelectorAll('meta[property^="og:locale"]');
 
-  function destination(paths, code) {
-    if (!paths) return 'zh-Hant';
-    if (Object.hasOwn(paths, code)) return code;
-    if (code === 'zh-Hant' && 'zh-Hans' in paths) return 'zh-Hans';
-    if (code === 'zh-Hans' && 'zh-Hant' in paths) return 'zh-Hant';
-    return 'en' in paths ? 'en' : 'zh-Hant';
-  }
-
   const shortNames = { 'zh-Hant': '繁中', 'zh-Hans': '简中', ja: '日本語', ko: '한국어' };
-  function showLanguages({ game, langs, caption }, target, t) {
-    const codes = Object.keys(game.paths || {});
+  function showLanguages({ game, langs, caption }, code, t) {
+    const codes = game.languages || [];
     let text = t.single;
     if (codes.length) {
       const visible = codes.slice(0, 4);
-      if (!visible.includes(target)) visible[3] = target;
+      if (codes.includes(code) && !visible.includes(code)) visible[3] = code;
       text = visible.map(code => shortNames[code] || code.toUpperCase()).join(' · ');
       if (codes.length > visible.length) text += ' +' + (codes.length - visible.length);
     }
@@ -149,9 +144,6 @@
 
   function translateCard(card, code, t) {
     const { game, link, developer } = card;
-    const target = destination(game.paths, code);
-    link.href = game.url + (game.paths?.[target] || '');
-    link.hreflang = target;
     link.lang = game.names[code] ? code : 'en';
     link.textContent = game.names[link.lang];
     card.platform.textContent = game.platform === 'mobile' ? t.mobile : game.platform;
@@ -165,7 +157,7 @@
       developer.title = link.textContent + ' · ' + t[resource.type];
       developer.setAttribute('aria-label', developer.textContent + ' · ' + developer.title);
     }
-    showLanguages(card, target, t);
+    showLanguages(card, code, t);
   }
 
   function translate(code) {
