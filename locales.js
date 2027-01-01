@@ -44,6 +44,7 @@ const locales = {
       blast: "漢堂國際資訊製作的校園喜劇。高天翔轉進綠原高中的第一天，就為了替白芸雁解圍，在校門口和風紀委員打了一架。",
       tf1: "由漢堂國際資訊製作。2050 年，興山建設的五名工人在工地遭到槍殺，公司雇用死神率領的第四小隊替他們報仇。",
       tf2: "漢堂國際資訊製作的《致命武力》續作。沙耶發生多起失蹤案，死神率領第四小隊前往門諾島調查當地的「索魯」教團。",
+      'mardek-archive': "Pseudolonewolf 獨立製作的 Flash 回合制 RPG。資料站收錄三章攻略、地圖，以及怪物、裝備與技能圖鑑。",
       mardek: "由 Pseudolonewolf 獨立製作。馬德克和好友多根到森林另一頭尋找墜落的流星，遇見了外星法師羅霍夫。"
     }
   },
@@ -91,6 +92,7 @@ const locales = {
       blast: "汉堂国际资讯制作的校园喜剧。高天翔转进绿原高中的第一天，就为了替白芸雁解围，在校门口和风纪委员打了一架。",
       tf1: "由汉堂国际资讯制作。2050 年，兴山建设的五名工人在工地遭到枪杀，公司雇用死神率领的第四小队替他们报仇。",
       tf2: "汉堂国际资讯制作的《致命武力》续作。沙耶发生多起失踪案，死神率领第四小队前往门诺岛调查当地的“索鲁”教团。",
+      'mardek-archive': "Pseudolonewolf 独立制作的 Flash 回合制 RPG。资料站收录三章攻略、地图，以及怪物、装备与技能图鉴。",
       mardek: "由 Pseudolonewolf 独立制作。马德克和好友多根到森林另一头寻找坠落的流星，遇见了外星法师罗霍夫。"
     }
   },
@@ -138,6 +140,7 @@ const locales = {
       blast: "漢堂国際資訊が手がけた学園コメディ。緑原高校に転入した初日、高天翔は白芸雁をかばって校門前で風紀委員とけんかになる。",
       tf1: "漢堂国際資訊が開発。2050年、工事現場で作業員5人が射殺される。興山建設はその報復を死神率いる第4小隊に依頼する。",
       tf2: "漢堂国際資訊が開発した『致命武力』の続編。沙耶で相次ぐ失踪事件の手がかりを求め、死神率いる第4小隊は門諾島の教団を調査する。",
+      'mardek-archive': "Pseudolonewolfが個人制作したFlashのターン制RPG。全3章の攻略とマップ、モンスター・装備・スキルの図鑑を収録。",
       mardek: "Pseudolonewolfの個人制作。マーデックは親友と森の向こうへ流れ星を探しに行き、異星の魔法使いと出会う。"
     }
   },
@@ -185,6 +188,7 @@ const locales = {
       blast: "In this school comedy from Dynasty, Gao Tianxiang gets into a fight at the school gates on his first day when he stands up for Bai Yunyan.",
       tf1: "Developed by Dynasty. In 2050, five workers are shot dead on a construction site. Their employer hires the Fourth Squad to avenge them.",
       tf2: "In Dynasty’s sequel to Thunder Force, a series of disappearances in Saya leads the Fourth Squad to investigate a religious group on Menno Island.",
+      'mardek-archive': "A turn-based Flash RPG by Pseudolonewolf. The archive covers all three chapters with walkthroughs, maps, and guides to monsters, equipment, and skills.",
       mardek: "Created by Pseudolonewolf. Mardek and his friend Deugan go looking for a fallen star beyond the forest and meet an alien wizard named Rohoph."
     }
   },
@@ -232,6 +236,7 @@ const locales = {
       blast: "Dynasty가 제작한 학원 코미디. 녹원고에 전학 온 첫날, 고천상은 백운안을 돕다가 교문 앞에서 선도부원과 한바탕 싸운다.",
       tf1: "Dynasty가 개발했다. 2050년, 공사장에서 인부 다섯 명이 총에 맞아 숨지자 흥산건설은 사신이 이끄는 제4소대에 복수를 의뢰한다.",
       tf2: "Dynasty가 제작한 Thunder Force의 후속작. 사야에서 실종 사건이 잇따르자 사신은 제4소대를 이끌고 멘노섬으로 가 현지 교단을 조사한다.",
+      'mardek-archive': "Pseudolonewolf가 혼자 만든 턴제 Flash RPG. 세 장의 공략과 지도, 몬스터·장비·스킬 도감을 담았다.",
       mardek: "Pseudolonewolf가 혼자 만든 게임이다. 마덱과 친구 듀건은 숲 너머로 떨어진 별을 찾으러 갔다가 외계 마법사 로호프를 만난다."
     }
   },
@@ -279,6 +284,7 @@ const locales = {
       blast: "Una comedia escolar de Dynasty. En su primer día de clase, Gao Tianxiang sale en defensa de Bai Yunyan y acaba a golpes en la entrada del instituto.",
       tf1: "Desarrollado por Dynasty. En 2050, cinco obreros mueren a tiros en una obra. La constructora contrata al Cuarto Escuadrón para vengarlos.",
       tf2: "Secuela de Thunder Force, de Dynasty. Tras una serie de desapariciones en Saya, el Cuarto Escuadrón investiga a un grupo religioso en la isla de Menno.",
+      'mardek-archive': "RPG por turnos en Flash creado por Pseudolonewolf. El archivo reúne guías y mapas de los tres capítulos, además de fichas de monstruos, equipo y habilidades.",
       mardek: "Creado por Pseudolonewolf. Mardek y su amigo Deugan salen en busca de una estrella caída al otro lado del bosque y conocen a Rohoph, un mago extraterrestre."
     }
   },
@@ -326,6 +332,7 @@ const locales = {
       blast: "Школьная комедия от Dynasty. В первый же день в новой школе Гао Тяньсян заступается за Бай Юньянь и ввязывается в драку у ворот.",
       tf1: "Игра от Dynasty. В 2050 году на стройке застрелили пятерых рабочих. Их работодатель нанимает четвёртый отряд, чтобы отомстить за них.",
       tf2: "Продолжение Thunder Force от Dynasty. После череды исчезновений в Сайе четвёртый отряд отправляется на остров Менно выяснить, чем занимается местная секта.",
+      'mardek-archive': "Пошаговая Flash-RPG от Pseudolonewolf. В архиве есть прохождения и карты всех трёх глав, а также справочники по монстрам, снаряжению и навыкам.",
       mardek: "Игра независимого разработчика Pseudolonewolf. Мардек и его друг Дьюган ищут упавшую звезду и знакомятся с Рохофом, магом с другой планеты."
     }
   },
@@ -373,6 +380,7 @@ const locales = {
       blast: "Une comédie scolaire de Dynasty. Dès son premier jour au lycée, Gao Tianxiang prend la défense de Bai Yunyan et se retrouve mêlé à une bagarre devant le portail.",
       tf1: "Un jeu de Dynasty. En 2050, cinq ouvriers sont abattus sur un chantier. Leur employeur engage la quatrième escouade pour les venger.",
       tf2: "La suite de Thunder Force, signée Dynasty. Après une série de disparitions à Saya, la quatrième escouade enquête sur un groupe religieux de l’île de Menno.",
+      'mardek-archive': "Un RPG Flash au tour par tour créé par Pseudolonewolf. L’archive réunit les guides et cartes des trois chapitres ainsi que des fiches sur les monstres, l’équipement et les compétences.",
       mardek: "Une création de Pseudolonewolf. Partis à la recherche d’une étoile tombée de l’autre côté de la forêt, Mardek et son ami Deugan rencontrent Rohoph, un mage extraterrestre."
     }
   },
@@ -420,6 +428,7 @@ const locales = {
       blast: "Eine Schulkomödie von Dynasty. Gleich an seinem ersten Tag an der neuen Schule gerät Gao Tianxiang am Schultor in eine Schlägerei, als er Bai Yunyan verteidigt.",
       tf1: "Ein Spiel von Dynasty. Im Jahr 2050 werden fünf Arbeiter auf einer Baustelle erschossen. Ihre Baufirma beauftragt den vierten Trupp, die Toten zu rächen.",
       tf2: "Dynastys Fortsetzung von Thunder Force. In Saya verschwinden mehrere Menschen. Der vierte Trupp reist zur Insel Menno, um dort eine Sekte zu untersuchen.",
+      'mardek-archive': "Ein rundenbasiertes Flash-Rollenspiel von Pseudolonewolf. Das Archiv bietet Komplettlösungen und Karten für alle drei Kapitel sowie Übersichten zu Monstern, Ausrüstung und Fertigkeiten.",
       mardek: "Von Pseudolonewolf im Alleingang entwickelt. Mardek und sein Freund Deugan suchen jenseits des Waldes nach einem abgestürzten Meteoriten. Dort treffen sie den außerirdischen Magier Rohoph."
     }
   },
@@ -467,6 +476,7 @@ const locales = {
       blast: "Uma comédia escolar da Dynasty. Logo no primeiro dia de aula, Gao Tianxiang sai em defesa de Bai Yunyan e acaba numa briga no portão da escola.",
       tf1: "Um jogo da Dynasty. Em 2050, cinco operários são mortos a tiros em uma obra. A construtora contrata o Quarto Esquadrão para vingá-los.",
       tf2: "Continuação de Thunder Force, da Dynasty. Após uma série de desaparecimentos em Saya, o Quarto Esquadrão investiga um grupo religioso na ilha de Menno.",
+      'mardek-archive': "RPG de turnos em Flash criado por Pseudolonewolf. O arquivo reúne guias e mapas dos três capítulos, além de fichas de monstros, equipamentos e habilidades.",
       mardek: "Criado por Pseudolonewolf. Mardek e seu amigo Deugan partem em busca de uma estrela que caiu do outro lado da floresta e encontram Rohoph, um mago extraterrestre."
     }
   },
@@ -514,6 +524,7 @@ const locales = {
       blast: "Una commedia scolastica di Dynasty. Il primo giorno nella nuova scuola, Gao Tianxiang prende le difese di Bai Yunyan e finisce in una rissa davanti al cancello.",
       tf1: "Un gioco di Dynasty. Nel 2050 cinque operai vengono uccisi a colpi d’arma da fuoco in un cantiere. L’impresa edile ingaggia la Quarta Squadra per vendicarli.",
       tf2: "Il seguito di Thunder Force, sviluppato da Dynasty. Dopo una serie di sparizioni a Saya, la Quarta Squadra indaga su un gruppo religioso sull’isola di Menno.",
+      'mardek-archive': "Un GDR a turni in Flash di Pseudolonewolf. L’archivio raccoglie guide e mappe dei tre capitoli, oltre a schede su mostri, equipaggiamento e abilità.",
       mardek: "Creato da Pseudolonewolf. Mardek e l’amico Deugan partono alla ricerca di una stella caduta oltre il bosco e incontrano Rohoph, un mago extraterrestre."
     }
   },
@@ -561,6 +572,7 @@ const locales = {
       blast: "Game hài học đường của Dynasty. Ngay ngày đầu chuyển đến trường Lục Nguyên, Cao Thiên Tường đã đánh nhau với ủy viên kỷ luật trước cổng trường để giúp Bạch Vân Nhạn.",
       tf1: "Game của Dynasty. Năm 2050, năm công nhân bị bắn chết tại công trường. Công ty xây dựng Hưng Sơn thuê đội 4 do Tử Thần chỉ huy trả thù cho họ.",
       tf2: "Phần tiếp theo của Thunder Force do Dynasty phát triển. Sau hàng loạt vụ mất tích ở Saya, Tử Thần dẫn đội 4 đến đảo Menno điều tra một giáo phái địa phương.",
+      'mardek-archive': "Game nhập vai theo lượt trên nền Flash do Pseudolonewolf phát triển. Kho tư liệu có hướng dẫn và bản đồ của cả ba chương cùng thông tin về quái vật, trang bị và kỹ năng.",
       mardek: "Game do một mình Pseudolonewolf phát triển. Mardek và bạn thân Deugan đi tìm ngôi sao vừa rơi xuống bên kia khu rừng và gặp pháp sư ngoài hành tinh Rohoph."
     }
   },
@@ -608,6 +620,7 @@ const locales = {
       blast: "Szkolna komedia studia Dynasty. Pierwszego dnia w nowej szkole Gao Tianxiang staje w obronie Bai Yunyan i wdaje się w bójkę przed bramą.",
       tf1: "Gra studia Dynasty. W 2050 roku na budowie ginie od kul pięciu robotników. Ich pracodawca wynajmuje Czwarty Oddział, by ich pomścić.",
       tf2: "Kontynuacja Thunder Force studia Dynasty. Po serii zaginięć w Saya Czwarty Oddział wyrusza na wyspę Menno, by zbadać działalność miejscowej sekty.",
+      'mardek-archive': "Turowa gra RPG we Flashu autorstwa Pseudolonewolfa. Archiwum zawiera poradniki i mapy do wszystkich trzech rozdziałów oraz opisy potworów, wyposażenia i umiejętności.",
       mardek: "Samodzielne dzieło twórcy o pseudonimie Pseudolonewolf. Mardek i jego przyjaciel Deugan szukają spadającej gwiazdy i spotykają Rohopha, maga z innej planety."
     }
   },
@@ -655,6 +668,7 @@ const locales = {
       blast: "Školní komedie od studia Dynasty. Hned první den na nové škole se Gao Tianxiang zastane Bai Yunyan a u školní brány se kvůli ní popere.",
       tf1: "Hra od studia Dynasty. V roce 2050 někdo na staveništi zastřelí pět dělníků. Jejich zaměstnavatel si najme čtvrtou jednotku, aby je pomstila.",
       tf2: "Pokračování hry Thunder Force od studia Dynasty. Po sérii zmizení v Saye se čtvrtá jednotka vydává na ostrov Menno prověřit činnost místní sekty.",
+      'mardek-archive': "Tahové RPG ve Flashi od Pseudolonewolfa. Archiv nabízí návody a mapy ke všem třem kapitolám i přehled nestvůr, vybavení a dovedností.",
       mardek: "Hra nezávislého tvůrce vystupujícího pod jménem Pseudolonewolf. Mardek a jeho přítel Deugan se vydají hledat spadlou hvězdu a potkají Rohopha, mága z jiné planety."
     }
   },

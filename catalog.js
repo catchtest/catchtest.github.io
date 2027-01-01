@@ -1,6 +1,12 @@
 const pages = 'https://catchtest.github.io/';
 const basePaths = { 'zh-Hant': 'zh-TW/', 'zh-Hans': 'zh-CN/', ja: 'ja/', en: 'en/' };
 const dynasty = { 'zh-Hant': '漢堂國際資訊', 'zh-Hans': '汉堂国际资讯', ja: '漢堂国際資訊', en: 'Dynasty International Information' };
+const mardek = {
+  image: 'mardek.webp', platform: 'Flash', genre: 'classic', year: 2007, endYear: 2010,
+  resource: { type: 'official', url: 'https://alorafane.com/games#:~:text=This%20was%20quite%20a%20hit' },
+  names: { en: 'Mardek RPG' },
+  developers: { en: 'Pseudolonewolf' }
+};
 const games = [
   {
     id: 'azure', image: 'azure.webp', year: 2016, platform: 'mobile', genre: 'arpg',
@@ -76,16 +82,18 @@ const games = [
     resource: { type: 'bangumi', url: 'https://bgm.tv/subject/86822' },
     names: { 'zh-Hant': '致命武力2：重生', 'zh-Hans': '致命武力2：重生', ja: '致命武力2：重生', en: 'Thunder Force 2: Rebirth' },
     developers: dynasty
+  },
+  {
+    ...mardek, id: 'mardek-archive', url: pages + 'MardekArchive/',
+    paths: { 'zh-Hant': '?lang=zh-Hant', en: '?lang=en' },
+    keywords: '馬德克 RPG 马德克 RPG'
   }
 ];
 
 const translatedGames = [
   {
-    id: 'mardek', image: 'mardek.webp', platform: 'Flash', genre: 'classic', year: 2007, endYear: 2010,
+    ...mardek, id: 'mardek',
     url: pages + 'MARDEK-RPG-zh-TW/', guide: pages + 'MARDEK-RPG-zh-TW/guide.html',
-    resource: { type: 'official', url: 'https://alorafane.com/games#:~:text=This%20was%20quite%20a%20hit' },
-    names: { en: 'MARDEK RPG' },
-    developers: { en: 'Pseudolonewolf' },
     translationDate: '2026-12-20'
   }
 ];
